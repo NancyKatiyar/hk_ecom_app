@@ -1,0 +1,59 @@
+<%- include('partials/head') %>
+<body class="bg-gray-100 p-6">
+  <%- include('partials/header') %>
+
+  <div class="max-w-5xl mx-auto bg-white rounded-lg shadow-md p-2 mt-1">
+    <h1 class="text-1xl font-bold mb-1 text-center">🛒 Your Cart</h1>
+
+    <% if (cartItems.length === 0) { %>
+      <p class="text-center text-gray-500">Your cart is empty.</p>
+    <% } else { %>
+      <div class="space-y-4">
+        <% cartItems.forEach(item => { %>
+          <div class="flex items-center justify-between border-b pb-4">
+            <div class="flex items-center space-x-4">
+              <img src="/<%= item.Product.image %>" alt="<%= item.Product.product_name %>" class="w-24 h-24 object-cover rounded">
+              
+              <div>
+                <h2 class="text-lg font-semibold"><%= item.Product.product_name %></h2>
+                <p class="text-sm text-gray-500"><%= item.Product.size %></p>
+                <p class="text-sm text-gray-500"><%= item.Product.description %></p>
+                <p class="text-gray-600 mt-1">₹<%= item.Product.price %></p>
+                <p class="text-sm text-gray-500">Quantity: <%= item.quantity %></p>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="text-right mt-6 border-t pt-4">
+       <p class="text-lg font-bold">
+  Grand Total (Page): ₹
+  <%= cartItems.reduce((sum, item) => sum + (item.Product.price * Number(item.quantity)), 0) %>
+</p>
+
+        <form action="/checkOut" method="get" class="inline-block mt-4">
+          <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-md shadow">
+            Proceed to Payment
+          </button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="flex justify-center mt-10 space-x-2">
+    <% if (currentPage > 1) { %>
+      <a href="?page=<%= currentPage - 1 %>" class="px-3 py-1 bg-gray-200 rounded">Prev</a>
+    <% } %>
+
+    <% for (let i = 1; i <= totalPages; i++) { %>
+      <a href="?page=<%= i %>" class="px-3 py-1 <%= currentPage === i ? 'bg-blue-500 text-white' : 'bg-gray-200' %> rounded"><%= i %></a>
+    <% } %>
+
+    <% if (currentPage < totalPages) { %>
+      <a href="?page=<%= currentPage + 1 %>" class="px-3 py-1 bg-gray-200 rounded">Next</a>
+    <% } %>
+  </div>
+</body>
+</html>
+
